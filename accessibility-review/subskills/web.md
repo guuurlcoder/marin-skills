@@ -26,6 +26,8 @@ MarinOS apps also have Lighthouse accessibility scores (PageSpeed Insights API),
 
 WAVE is Marin's standard automated-scan tool. Serve the page over HTTP (`python3 -m http.server 8000`) and test the `http://localhost:8000/` URL — a page opened directly via `file://` frequently grays out because the extension hasn't been granted local-file access, which reads as "untestable," not "clean." Automated scans catch roughly a third of real issues; they cannot evaluate keyboard behavior, focus management, reading order, or announcement quality. Treat a clean scan as a floor, not a finding of accessibility.
 
+MarinOS apps also run `vendor/marinos/audit-a11y.py` (App Shell 2.11.0 and later), which lists skipped heading levels, form fields with no name and pages with no `main` from the files. Run PageSpeed Insights on phone and desktop too: the weekly score covers accessibility only on the live home page, and layout shift (below 0.1, `marin-digital-standards/product-design/loading.md`) is part of this review because a moving page is hard to read and to operate. A page behind a sign-in must be tested after signing in.
+
 ## Accessibility tree inspection
 
 When a rendered page is available in a browser, inspect the browser-computed accessibility tree — not just the DOM or author-supplied ARIA. The tree shows the roles, names, states, values, relationships, and structure exposed through the browser's accessibility APIs.
@@ -79,6 +81,10 @@ Do not use accessibility-tree inspection as a substitute for keyboard or assisti
 - Two landmarks with the same name (a `<form>` and an `<aside>` both labeled "Filter results").
 - A tablist containing a non-tab (a toggle button), or tabs with no arrow-key navigation.
 - A visually hidden file input with no accessible name (and a second, invisible Tab stop).
+- Card titles written as `h3` directly under the page's `h1`, skipping a level.
+- A sign-in screen that hides the page's `main`, leaving no main landmark.
+- A link inside a visually hidden heading: a Tab stop with nothing to see.
+- A page that moves while loading: a footer or section on screen before data arrives, or a visible status line added above the content.
 - `aria-label` on a generic `<div>`/`<span>` with no role (a prohibited ARIA use) — give the container a role such as `list` or `group`.
 - A visible meaningful element or interactive control is unexpectedly absent from the accessibility tree.
 - An interactive element exposes the wrong computed role, or only a generic role, despite appearing operable visually.
