@@ -34,7 +34,7 @@ Find what is slowing a page down or moving it around, fix the cause in the right
 | Long tasks and page size | A list drawn in full, hidden menus on every card | Draw 100 and "Show more"; write a card's detail when it is opened |
 | Layout shift | Content that arrives late pushes what is on screen | Reserve the space; check the shell's reserved columns; avoid a visible status line |
 | Images | Other sites' full-size photos | Do not send them to phones |
-| A tab page that loads a table (Quality, Projects, Tech) | The weekly scan and PageSpeed test only the home page, so a tab page can shift at 0.2 with no score showing it | Run Lighthouse on `/#tab` yourself; put the status line below the tabs and hold any note under the table until the rows are in |
+| A tab page that loads a table (Quality, Projects, Tech) | The weekly scan and PageSpeed test only the home page, so a tab page can shift at 0.2 with no score showing it | Run Lighthouse on `/#tab` yourself; put the status line below the tabs; put `data-loading` on the table's wrapper and remove it when the data is in or has failed (Marin OS: Accessibility 0.438 → 0.028, Tech 0.382 → 0.025, Projects 0.105 → 0.029); hold a short note under the table until the rows are in |
 
 ## 3. Rules the work taught
 
