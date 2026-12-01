@@ -156,6 +156,19 @@ When the data starts as a spreadsheet or a structured file, keep the file as the
 - **One filtering path:** put every filter, search, grouping, and count in one pure module (`assets/selectors.js`) used by every tab, so counts always agree. The UI reads and writes the URL query string and holds no canonical data.
 - **Document it:** a data dictionary, the normalization rules, and a decision log of resolved and deferred items, so later agents do not re-decide them.
 
+## Pages that stay still and pass Lighthouse
+
+The rules are in `marin-digital-standards/product-design/loading.md` and `accessibility/standard.md`. The shell does most of it (App Shell 2.12.0 and later); in an app:
+
+- **Headings go one level at a time.** The header draws the h1, so content starts at `h2`. A card title takes the level the page needs; the shared card grids draw `h2` and `h3` the same, so never skip a level to get a size. Where a list has no visible heading, add a `visually-hidden` one.
+- **Every form field has a name**, including a file input hidden with a class.
+- **Keep every screen in a `main`,** including a sign-in screen that hides the page.
+- **Mark a block that data fills** with `data-loading` when more content follows it inside `main`, and remove the attribute once it is filled or has failed. A list at the end of `main` needs nothing.
+- **Status messages:** the shell's `#app-status-message` is visually hidden. If people need to read the app's messages, write the element yourself, first in `main`: `<div id="app-status-message" role="status" aria-live="polite"></div>`.
+- **Link style sheets from the HTML,** never by `@import`.
+- Run `python3 vendor/marinos/audit-a11y.py . --fail` (and keep it in `scripts/check.sh`); it must list no problems. It reads files only, so check script-built content in a browser.
+- Run PageSpeed Insights on phone and desktop for the live pages: layout shift below 0.1 and no failing accessibility audit. Do not chase cache lifetime (GitHub Pages sets it) or unused code in the shared libraries.
+
 ## Testing a MarinOS app
 
 - Unit-test the pure modules: Python `unittest` for the converter and Node's built-in `node --test` for the selectors. No test dependencies.
@@ -182,6 +195,7 @@ The app has one distinctive icon (from `vendor/icons/lucide/`, not the template'
 Light and dark colors follow the operating-system preference through `prefers-color-scheme`; no theme toggle or stored override is present.
 The main menu collapses on narrow viewports with correct `aria-expanded` and `aria-controls` state.
 Heading order is logical; all controls have visible labels; all buttons and links have accessible names.
+`vendor/marinos/audit-a11y.py . --fail` lists nothing, every screen has a `main`, and the page does not move as it loads (a block that data fills has `data-loading` until it is filled).
 Visually hidden file inputs have an accessible name and `tabindex="-1"`; tabs have full arrow-key/Home/End support with only tabs inside the `role="tablist"`; accent text on tinted backgrounds uses `--app-accent-on-tint`; contrast is checked in both light and dark mode.
 `<body data-app-id>` (or the shell's `app-id` attribute) matches the app's `marin-os/catalog.json` id, so the Accessibility section can find the app's Lighthouse score.
 The app is fully keyboard operable; focus states are visible and not obscured.
