@@ -54,6 +54,10 @@ No Google Fonts, Adobe Fonts, jsDelivr, unpkg, cdnjs, or similar runtime static-
 Application CSS inherits the shared font tokens instead of creating an unrelated body font stack.
 ```
 
+## Plans
+
+A plan for work that is not built yet goes in the repository's `plans/` folder. Delete it in the change that finishes the work. The repositories are public, so a plan holds no passwords, personal information or open security findings. The rule is in `marin-digital-standards/product-design/plans.md`.
+
 ## Boundaries
 
 This skill doesn't redesign an app or add features — that's a build task for `marin-app-builder` or the app's own maintainer. It doesn't touch `marin-ui` itself; if a needed fix isn't in `marin-ui` yet, that's a signal to fix `marin-ui` first (see `marin-ui/AGENTS.md`) and then run this skill against the consumer, not to patch around the gap inside one app. It doesn't decide whether an app should be deprecated or archived — that's an ownership decision, report the drift and let the owner decide. It doesn't do a deep security pass (CSP specifics, a genuine new exception) — that's `security-review`; this skill only checks that `security.json` still matches reality and the required files/sections still exist.

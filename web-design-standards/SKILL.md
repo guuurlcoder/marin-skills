@@ -54,7 +54,7 @@ Every MarinDocs document page embeds a `<script type="application/ld+json">` blo
 - the **Flow view**, where present, is rendered entirely from this block (section/step names, ordering, and branching), not from separate data;
 - any future machine consumer (search, another MarinOS app, a data export) should be able to read one canonical structured block instead of scraping the rendered HTML.
 
-Keep the JSON-LD in sync with the visible page: a heading, step name, or section title that changes in the HTML must change in the JSON-LD `name` field too, or the Flow view and the Download JSON output will drift from what the reader sees in Text view. See `marindocs/sop/*.html` for the current reference implementation and `marindocs/workflow-view-plan.md` for the schema's `marin:` extensions.
+Keep the JSON-LD in sync with the visible page: a heading, step name, or section title that changes in the HTML must change in the JSON-LD `name` field too, or the Flow view and the Download JSON output will drift from what the reader sees in Text view. See `marin-docs/sop/*.html` for the current reference implementation and `marin-docs/docs/sop-workflow-schema.md` for the schema's `marin:` extensions.
 
 ## Interface copy and component conventions
 
