@@ -164,10 +164,13 @@ The rules are in `marin-digital-standards/product-design/loading.md` and `access
 - **Every form field has a name**, including a file input hidden with a class.
 - **Keep every screen in a `main`,** including a sign-in screen that hides the page.
 - **Mark a block that data fills** with `data-loading` when more content follows it inside `main`, and remove the attribute once it is filled or has failed. A list at the end of `main` needs nothing.
+- **Do not make controls wait for slow data.** Show the controls at once; where the answer needs the data, show a dash or "Loading {app name}…" (never a zero), keep the cursor of someone who is typing when the data arrives, and keep the error and retry screen for a failure (Marin Meeting Meter waited 13 seconds for County data before it showed anything).
+- **Draw a long list a batch at a time.** A list that can run past about 100 items shows 100 and a "Show more (100 of 1,455 left)" button (`marin-ui/docs/components.md`, "Long lists: Show more"). The count, Select all, Copy and downloads cover every match. Write a card's menu, table or source record when it is opened, not for every card: Marin Mentions drew 1,455 cards with a 75-option menu on each (168,000 elements), froze phones, and PageSpeed could not score it. Count a page's elements in a browser (`document.querySelectorAll('*').length`) with real data; the apps that work have under about 2,000.
+- **A card list under the page title has a visually hidden `h2` above it** (its card titles are `h3`); `audit-a11y.py` lists one that does not.
 - **Status messages:** the shell's `#app-status-message` is visually hidden. If people need to read the app's messages, write the element yourself, first in `main`: `<div id="app-status-message" role="status" aria-live="polite"></div>`.
 - **Link style sheets from the HTML,** never by `@import`.
 - Run `python3 vendor/marinos/audit-a11y.py . --fail` (and keep it in `scripts/check.sh`); it must list no problems. It reads files only, so check script-built content in a browser.
-- Run PageSpeed Insights on phone and desktop for the live pages: layout shift below 0.1 and no failing accessibility audit. Do not chase cache lifetime (GitHub Pages sets it) or unused code in the shared libraries.
+- Run PageSpeed Insights on phone and desktop for the live pages: layout shift below 0.1 and no failing accessibility audit. Paste or open the saved report (an address with a code after the app name), not the address that starts a new test. A test of a page behind a sign-in sees only the sign-in screen; test the signed-in page with Lighthouse against a local copy (`npx lighthouse`, which needs a recent Node). Do not chase cache lifetime (GitHub Pages sets it) or unused code in the shared libraries.
 
 ## Testing a MarinOS app
 
