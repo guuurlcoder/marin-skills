@@ -174,6 +174,8 @@ The rules are in `marin-digital-standards/product-design/loading.md` and `access
 - Run `python3 vendor/marinos/audit-a11y.py . --fail` (and keep it in `scripts/check.sh`); it must list no problems. It reads files only, so check script-built content in a browser.
 - Run PageSpeed Insights on phone and desktop for the live pages: layout shift below 0.1 and no failing accessibility audit. Read speed from the saved report: a run on your own machine can score 90 where PageSpeed, which estimates a slow phone, scores 67 (Marin Mentions). Paste or open the saved report (an address with a code after the app name), not the address that starts a new test. A test of a page behind a sign-in sees only the sign-in screen; test the signed-in page with Lighthouse against a local copy (`npx lighthouse`, which needs a recent Node). Do not chase cache lifetime (GitHub Pages sets it) or unused code in the shared libraries.
 
+When the work changed how a page loads, draws or fetches data, finish by suggesting `marinos-optimization/` (measure the page the way PageSpeed does and diagnose what is left).
+
 ## Testing a MarinOS app
 
 - Unit-test the pure modules: Python `unittest` for the converter and Node's built-in `node --test` for the selectors. No test dependencies.
