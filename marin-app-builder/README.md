@@ -16,4 +16,4 @@ Once `marin-app-template` existed, the build workflow was rewritten to start eve
 
 ## Font and asset baseline
 
-The build workflow assumes the current `marin-app-template` bundle: Open Sans for body/UI text and Jost for heading/display text, both loaded from local first-party files through `marin-ui`. New apps should not add Google Fonts, Adobe Fonts, jsDelivr, unpkg, cdnjs, or similar runtime static-asset CDNs.
+The build workflow assumes the current `marin-app-template` bundle: Open Sans for body/UI text and Jost for heading/display text, both local first-party files installed by the App Shell. New apps should not add Google Fonts, Adobe Fonts, jsDelivr, unpkg, cdnjs, or similar runtime static-asset CDNs.

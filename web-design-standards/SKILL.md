@@ -63,7 +63,7 @@ Keep the JSON-LD in sync with the visible page: a heading, step name, or section
 - A card holds a heading and one description only — no identifier, count, section total, or "Updated" line stacked underneath — unless the request specifically asks for that metadata to be shown on the card. Metadata like that belongs on the destination page, not repeated on every card that links to it.
 - Bare `<nav>` elements do not use Pico's default `justify-content: space-between` — `marin-ui` resets it sitewide (`nav { justify-content: flex-start; }`) so nav content groups together by default; a component that needs its items spread apart sets `justify-content` explicitly for that one case.
 - Grouped document actions (Share, Download, and similar multi-option controls) use the shared `.menu` disclosure-button component rather than a row of separate always-visible buttons once there's more than one option per action. See [`marin-ui/docs/components.md`](https://github.com/marincountygov/marin-ui/blob/main/docs/components.md) for the component markup.
-- Do not add external font, CSS framework, icon, or JavaScript CDN references to page chrome. Use the local shared `marin-ui` bundle; body/UI text comes from local Open Sans and heading/display text from local Jost when the bundle supplies those tokens.
+- Do not add external font, CSS framework, icon, or JavaScript CDN references to page chrome. Use the local files the Marin App Shell installs; body/UI text comes from local Open Sans and heading/display text from local Jost when the bundle supplies those tokens.
 
 ## Boundaries
 
