@@ -28,6 +28,8 @@ WAVE is Marin's standard automated-scan tool. Serve the page over HTTP (`python3
 
 MarinOS apps also run `vendor/marinos/audit-a11y.py` (App Shell 2.11.0 and later), which lists skipped heading levels, form fields with no name and pages with no `main` from the files. Run PageSpeed Insights on phone and desktop too: the weekly score covers accessibility only on the live home page, and layout shift (below 0.1, `marin-digital-standards/product-design/loading.md`) is part of this review because a moving page is hard to read and to operate. A page behind a sign-in must be tested after signing in.
 
+When the weekly score in `marin-os` shows "latest scan didn't finish" for an app, open the app, count its elements, and run Lighthouse on it before blaming the scanner: for Marin Mentions it was a page too heavy to paint in the test. The public PageSpeed service answers 429 when its daily limit without a key is used; an address that only starts a test has no results in it.
+
 ## Accessibility tree inspection
 
 When a rendered page is available in a browser, inspect the browser-computed accessibility tree — not just the DOM or author-supplied ARIA. The tree shows the roles, names, states, values, relationships, and structure exposed through the browser's accessibility APIs.
@@ -84,6 +86,8 @@ Do not use accessibility-tree inspection as a substitute for keyboard or assisti
 - Card titles written as `h3` directly under the page's `h1`, skipping a level.
 - A sign-in screen that hides the page's `main`, leaving no main landmark.
 - A link inside a visually hidden heading: a Tab stop with nothing to see.
+- A card list that script fills, with no heading above it but the page title (the card titles skip a level). `audit-a11y.py` finds it in the HTML; Lighthouse finds it in the running page.
+- A page with tens of thousands of elements (a list that draws every item, or a hidden menu on every card): it freezes phones for seconds, and PageSpeed can answer "the page did not paint" and give no score at all. Count the elements and draw the list in batches.
 - A page that moves while loading: a footer or section on screen before data arrives, or a visible status line added above the content.
 - `aria-label` on a generic `<div>`/`<span>` with no role (a prohibited ARIA use) — give the container a role such as `list` or `group`.
 - A visible meaningful element or interactive control is unexpectedly absent from the accessibility tree.
