@@ -37,6 +37,16 @@ The path is `marin-ui` → `marin-app-shell` → app. An app never copies files 
 11. When the upgrade or fixes changed how the app loads or draws, suggest running `marinos-optimization/` on it.
 12. Report what the install changed, what you changed by hand, and what is left for a person to decide (a design choice, a missing owner, a repo under a commit hold).
 
+## When a shared component is replaced
+
+Replacing a component, tag, class, attribute or markup shape is not done until the old one is gone from every layer, so nothing drifts. Do not call old code "internal" or "harmless" and leave it.
+
+1. Search the app and the shared repos for the old names: page generators and their templates, hand-written pages, tests (including the browser tests CI runs), style sheets and compatibility layers, README and agent instructions, the app template, `marin-ui`, skills and standards (`marin-digital-standards/product-design/replacing-a-component.md`).
+2. Delete the old code and any converter or shim that kept it working. Keep a compatibility path only when the owner asks, and record its removal as a dated follow-up.
+3. Add or extend a check so the old shape cannot return (`audit-footer.py` also reads `scripts/` for generators that still write the old footer), and update the tests that named it.
+4. Run the affected tests, browser tests included, before pushing.
+5. Report what was removed, not only what was added.
+
 ## Apps that fetch news or feeds
 
 For an app that collects items from outside sources on a schedule (`marin-mentions` is the example; its README has the evidence), check these before concluding a story was missed:
