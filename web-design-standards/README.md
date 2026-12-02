@@ -1,14 +1,14 @@
 # Web Design Standards Skill
 
-This package provides page-chrome and navigation-structure standards for MarinOS web apps and documentation: what belongs in a header, how breadcrumbs work, and how the shared MarinOS identity mark is used in the banner and favicon.
+This package provides page-chrome and navigation-structure standards for MarinOS web apps and documentation: what belongs in a header, the one shared header on every page, and how the shared MarinOS identity mark is used in the banner and favicon.
 
 ## Files
 
-- `SKILL.md` — header contents, breadcrumb pattern, and MarinOS icon usage
+- `SKILL.md` — header contents, the shared header below the home page, and MarinOS icon usage
 
 ## Purpose
 
-Keep page chrome (headers, breadcrumbs, identity marks) consistent and predictable across MarinOS apps and documentation, separate from visual identity (`design-review`) and resident task-flow design (`digital-service-design`).
+Keep page chrome (headers, identity marks) consistent and predictable across MarinOS apps and documentation, separate from visual identity (`design-review`) and resident task-flow design (`digital-service-design`).
 
 ## Suggested use
 

@@ -1,43 +1,28 @@
 # Web Design Standards Skill
 
-Use this skill when creating or reviewing page chrome for MarinOS web apps and documentation: the MarinOS banner, the app/document header, breadcrumbs, and the site favicon.
+Use this skill when creating or reviewing page chrome for MarinOS web apps and documentation: the MarinOS banner, the app/document header, and the site favicon.
 
 This skill covers page-structure and navigation conventions only. It does not cover County visual identity (colors, type, logo use — see `design-review`) or resident task-flow design (see `digital-service-design`).
 
 ## When to use this skill
 
 - Adding or reviewing a header on a MarinOS app or documentation page.
-- Adding breadcrumbs or nested navigation to a multi-page site (for example, a documentation collection with a landing page, a collection index, and individual documents).
+- Adding pages below the home page to a multi-page site (for example, a documentation collection with a landing page, a collection index, and individual documents).
 - Adding or changing a favicon.
 - Deciding where a utility link (view source, download, share, edit) should live on a page.
 
 ## Header contents
 
-A header holds navigation only: the identity mark, the product or collection title, breadcrumbs, and primary navigation links (`app-nav`). It does not hold one-off utility or action links such as "View JSON-LD," "Download," "Edit this page," or "Copy link."
+A header holds navigation only: the identity mark, the app name, and primary navigation links (`app-nav`). It does not hold one-off utility or action links such as "View JSON-LD," "Download," "Edit this page," or "Copy link."
 
 Put utility and document actions in the page body, near the content they act on — for example a `doc-actions` row directly under the document title (share, download HTML, download JSON) rather than in the header bar. This keeps the header's contents predictable across every page: a user should always be able to look at the header and see only "where am I and where can I go," never a mix of navigation and one-off actions.
 
-## Header as breadcrumb
+## Header on pages below the home page
 
-On any page nested more than one level below a product or collection root, the header must function as a breadcrumb: every ancestor level is its own link back to that level's index, and only the current level is plain (non-link) text.
+Every page of an app, however deep, draws the same shared header as the home page: `<marin-app-header app-name="...">` (with `title-heading="false"` when the page has its own title, which is then its one `h1`), and `data-app-root` on `<body>` (`../` one folder down, `../../` two) so the app name links to the app's home page. There is no breadcrumb: the app name is the way home, tabs or a document set's left navigation show the place, and links to a page's parents are part of its content (a "Part of" or "Service area" row). A script that generates pages writes the same header, never a hand-built one. `vendor/marinos/audit-header.py` lists a page or generator that does not.
 
-Example for a document at `/marindocs/sop/2026-comprehensive-road-maintenance-operation-procedures.html`:
-
-```html
-<nav class="breadcrumb-nav" aria-label="Breadcrumb">
-  <a href="../index.html">MarinDocs</a> <span aria-hidden="true">/</span>
-  <a href="index.html">SOPs</a> <span aria-hidden="true">/</span>
-  2026 comprehensive road maintenance operation procedures
-</nav>
-```
-
-Rules:
-
-- "MarinDocs" links back to the documentation product root, not to the current collection.
-- Each intermediate collection (for example "SOPs") links to its own index page.
-- The final crumb (the current page) is plain text, not a link, so it reads clearly as "you are here."
-- Do not collapse the breadcrumb into a single link that only points at one destination (for example, wrapping "MarinDocs / SOPs" in one `<a>` that only opens the collection index) — every distinct level needs its own link to its own destination.
-- A single decorative icon may sit beside the breadcrumb; it should not itself be part of the link chain.
+- Do not add a `breadcrumb-nav`, a `site-header` or a trail of links to a header; those classes are retired.
+- A single decorative icon sits in the header's `<template data-icon>`, and it is the app's icon on every page.
 
 ## MarinOS identity mark
 
