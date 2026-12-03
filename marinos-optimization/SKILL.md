@@ -8,7 +8,7 @@ description: Use this skill after a task that changes how a MarinOS app page loa
 
 ## Purpose
 
-Find what is slowing a page down or moving it around, fix the cause in the right layer, and prove the change with a measurement that PageSpeed will agree with. The scores and timings below come from the Marin work of December 2026 (Meeting Meter 53 to 100, Magic 89 to 100, Anonymizer 98 to 100 on PageSpeed; Mentions 67 to 97–99 on live Lighthouse phone runs, PageSpeed still to confirm).
+Find what is slowing a page down or moving it around, fix the cause in the right layer, and prove the change with a measurement that PageSpeed will agree with. The scores and timings below come from the Marin work of December 2026 (Meeting Meter 53 to 100, Magic 89 to 100, Anonymizer 98 to 100 on PageSpeed; Mentions 67 to 95).
 
 ## Before you start
 
@@ -38,7 +38,7 @@ Find what is slowing a page down or moving it around, fix the cause in the right
 
 ## 3. Rules the work taught
 
-- **A first view must not depend on a download.** A small preview file fetched before the big one still scored 67 to 69: PageSpeed's estimate counted the first cards as waiting for the big file. Cards written into the page at build time scored 99 to 100 on a local run (the PageSpeed result for Mentions was still to come).
+- **A first view must not depend on a download.** A small preview file fetched before the big one still scored 67 to 69: PageSpeed's estimate counted the first cards as waiting for the big file. Cards written into the page at build time scored 95 on PageSpeed on a phone (largest paint 1.8 seconds, layout shift 0) and 100 on a computer.
 - **Do not redraw what is already right.** The browser counts an element drawn again as a new largest paint, so first items written into the page and then replaced when the data arrives score as if they had waited for the data. Check with a `largest-contentful-paint` PerformanceObserver (in Playwright, with the slow network and CPU settings above): one candidate early is right, a second one when the data lands is the problem. Keep the nodes that match and replace only what differs. A local Lighthouse run on the live site showed it (Mentions 72–74 live, high 90s once the first card stays).
 - **Hold what needs all the data** (filters, counts, Select all, Copy, charts) with `inert` and a line saying so, until the full data is in. Never answer from part of it.
 - **Preloads can hurt.** Preloading the catalog and filters files helped a little; preloading 19 script modules made Marin Learn slower. Measure each one separately.
