@@ -8,7 +8,7 @@ description: Use this skill after a task that changes how a MarinOS app page loa
 
 ## Purpose
 
-Find what is slowing a page down or moving it around, fix the cause in the right layer, and prove the change with a measurement that PageSpeed will agree with. The scores and timings below come from the Marin work of December 2026 (Meeting Meter 53 to 100, Magic 89 to 100, Anonymizer 98 to 100 on PageSpeed; Mentions 67 to 99–100 on a local run, not yet confirmed by PageSpeed).
+Find what is slowing a page down or moving it around, fix the cause in the right layer, and prove the change with a measurement that PageSpeed will agree with. The scores and timings below come from the Marin work of December 2026 (Meeting Meter 53 to 100, Magic 89 to 100, Anonymizer 98 to 100 on PageSpeed; Mentions 67 to 97–99 on live Lighthouse phone runs, PageSpeed still to confirm).
 
 ## Before you start
 
@@ -44,6 +44,7 @@ Find what is slowing a page down or moving it around, fix the cause in the right
 - **Preloads can hurt.** Preloading the catalog and filters files helped a little; preloading 19 script modules made Marin Learn slower. Measure each one separately.
 - **Real content at first paint exposes shifts that were hidden** (the Filters button's column, a late font). Fix those in the shell, not the app.
 - **Do not assume sizes.** Count rows and bytes before building a pattern for them.
+- **Saved sample data must be dated today when the default filter is a recent time window.** A browser test that loads a saved data file for an app whose default filter is "Past 24 hours" or "Past week" moves the file's dates up so the newest item is now; otherwise the first view is empty and the test passes or fails by date (Marin Mentions: `tests/browser_filters.py`).
 - **Tests run under the app's own CSP**: use locator waits, not string `wait_for_function` where the page forbids it, and have a test confirm a library is not requested until its feature is used.
 
 ## 4. Put what you learn where it belongs
