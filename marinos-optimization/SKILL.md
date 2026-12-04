@@ -45,7 +45,7 @@ Find what is slowing a page down or moving it around, fix the cause in the right
 - **Real content at first paint exposes shifts that were hidden** (the Filters button's column, a late font). Fix those in the shell, not the app.
 - **Do not assume sizes.** Count rows and bytes before building a pattern for them.
 - **Saved sample data must be dated today when the default filter is a recent time window.** A browser test that loads a saved data file for an app whose default filter is "Past 24 hours" or "Past week" moves the file's dates up so the newest item is now; otherwise the first view is empty and the test passes or fails by date (Marin Mentions: `tests/browser_filters.py`).
-- **Tests run under the app's own CSP**: use locator waits, not string `wait_for_function` where the page forbids it, and have a test confirm a library is not requested until its feature is used.
+- **Tests run under the app's own CSP**: use locator waits, not string `wait_for_function` where the page forbids it, and have a test confirm a library is not requested until its feature is used (wait for the library itself with `page.expect_response`, not for an element that is already in the page; Marin Mentions: `tests/browser_filters.py`).
 
 ## 4. Put what you learn where it belongs
 
