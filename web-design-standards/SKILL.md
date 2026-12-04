@@ -50,6 +50,16 @@ Keep the JSON-LD in sync with the visible page: a heading, step name, or section
 - Grouped document actions (Share, Download, and similar multi-option controls) use the shared `.menu` disclosure-button component rather than a row of separate always-visible buttons once there's more than one option per action. See [`marin-ui/docs/components.md`](https://github.com/marincountygov/marin-ui/blob/main/docs/components.md) for the component markup.
 - Do not add external font, CSS framework, icon, or JavaScript CDN references to page chrome. Use the local files the Marin App Shell installs; body/UI text comes from local Open Sans and heading/display text from local Jost when the bundle supplies those tokens.
 
+## Links say what they do
+
+The App Shell (2.20.0 and later) gives every link an icon and words that say what it does, with no app code: phone, text message, email, file (type and size), calendar, feed, map, or another site. Write only the link text and, for a file, `data-link-size` when the data has the size. See `marin-ui/docs/components.md` ("Link context").
+
+- Do not write "(opens in a new tab)", "(external link)", a file type or a hand-drawn icon on a plain link; the shell adds them.
+- Outside links open in the same tab. Only a feed or a map keeps `target="_blank"`; in app code, end that line with `audit-links: allow`.
+- MarinOS apps and marincounty.gov are this site: no outside-site icon.
+- Set `data-link-kind` when the address hides the kind (`download?id=4` is `data-link-kind="pdf"`), and `data-link-context="off"` only where an icon would be wrong.
+- `vendor/marinos/audit-links.py . --fail` runs in every app's `scripts/check.sh`.
+
 ## Boundaries
 
 `marin-ui` is the implementation source of truth for the exact markup, CSS classes, and favicon data URI referenced above — cross-link to it instead of duplicating markup here. Use `design-review` for County color, typography, and logo-use rules, and `digital-service-design` for resident-facing task flows. This skill does not perform accessibility conformance review; hand off contrast, keyboard, and screen-reader questions to `accessibility-review`.

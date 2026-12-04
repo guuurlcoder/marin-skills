@@ -48,6 +48,8 @@ Avoid:
 - Form
 - Packet
 - PDF
+
+On a MarinOS page, the App Shell adds the file's type to the link and an icon before it ("Download the fee waiver request form (PDF, 220 KB)"). Write the link text without the type, and give the link `data-link-size` when the size is known. See `marin-ui/docs/components.md` ("Link context").
 - Download
 
 ## Multiple-download guidance
