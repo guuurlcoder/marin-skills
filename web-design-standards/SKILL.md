@@ -59,6 +59,7 @@ The App Shell (2.20.0 and later) gives every link an icon and words that say wha
 - MarinOS apps and marincounty.gov are this site: no outside-site icon.
 - Set `data-link-kind` when the address hides the kind (`download?id=4` is `data-link-kind="pdf"`), and `data-link-context="off"` only where an icon would be wrong.
 - `vendor/marinos/audit-links.py . --fail` runs in every app's `scripts/check.sh`.
+- Code or a test that compares a link's text leaves out what the shell adds (`.link-context-type`, `.visually-hidden[data-link-context-part]`), or uses the full name: "Story 200 (external site)". Marin Mentions redrew its first cards, and tests in ten apps failed, until they did.
 
 ## Boundaries
 
