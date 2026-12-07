@@ -185,6 +185,6 @@ The 11 recommendations above are top-level additions. Separately, expand the exi
 ## Marin Prompt and explainers
 
 - [X] Add `marin-prompt/` (copy-and-paste Copilot prompts for documents, decks, and images, with a test log).
-- [X] Add `marin-explainer/` (short sourced briefs for leaders, built on the Marin Learn Note structure).
+- [X] Add `marin-brief/` (short, factual, sourced briefing notes for leaders in the Learn Note format, with a Word builder, diagrams, a checker, and a fact-check prompt).
 - [ ] Test the prompts with attached .docx and .pptx files, and inside Copilot in Word and PowerPoint.
 - [ ] Build the Marin Prompt picker in MarinOS that reads each prompt's `text` block.

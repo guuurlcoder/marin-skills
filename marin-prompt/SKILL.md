@@ -52,4 +52,4 @@ Do not put real resident data, case details, or anything confidential in test in
 ## Related
 
 - `plain-language-review`, `inclusive-language-review`, `accessibility-review`, `design-review`: the full review workflows these prompts condense.
-- `marin-explainer`: short sourced briefs for leaders.
+- `marin-brief`: short, factual, sourced briefing notes for leaders.
